@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeBattle – Contest Entry Portal</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0d1117;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #161b22;
+            width: 350px;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #58a6ff;
+        }
+
+        label {
+            font-size: 15px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: 2px solid #58a6ff;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #238636;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #2ea043;
+        }
+
+        .error {
+            color: #ff4d4d;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .success {
+            color: #00ff9d;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>CodeBattle Entry</h2>
+
+        <form id="entryForm">
+            <label>Name :</label>
+            <input type="text" id="name">
+
+            <label>Programming Language :</label>
+            <select id="language">
+                <option value="">-- Select Language --</option>
+                <option>C</option>
+                <option>C++</option>
+                <option>Java</option>
+                <option>Python</option>
+                <option>JavaScript</option>
+            </select>
+
+            <label>Experience (Years) :</label>
+            <input type="number" id="experience" min="0" max="20">
+
+            <p id="errorMsg" class="error"></p>
+            <button type="submit">Register</button>
+            <p id="successMsg" class="success"></p>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("entryForm").addEventListener("submit", function (event) {
+            event.preventDefault(); // prevent page refresh
+
+            let name = document.getElementById("name").value.trim();
+            let lang = document.getElementById("language").value;
+            let exp = document.getElementById("experience").value.trim();
+
+            let error = document.getElementById("errorMsg");
+            let success = document.getElementById("successMsg");
+
+            error.textContent = "";
+            success.textContent = "";
+
+            // Input validation
+            if (name === "") {
+                error.textContent = "⚠ Name is required";
+                return;
+            }
+            if (lang === "") {
+                error.textContent = "⚠ Please select a programming language";
+                return;
+            }
+            if (exp === "" || exp < 0) {
+                error.textContent = "⚠ Enter a valid experience (in years)";
+                return;
+            }
+
+            success.textContent = "🎉 Registered Successfully for CodeBattle!";
+        });
+    </script>
+
+</body>
+
+</html>
