@@ -80,6 +80,76 @@
             text-align: center;
             margin-top: 15px;
         }
+
+        .popup-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .popup-overlay.show {
+            display: flex;
+        }
+
+        .heart-popup {
+            position: relative;
+            width: 220px;
+            height: 200px;
+            transform: rotate(-45deg);
+            background: #ff4d6d;
+            box-shadow: 0 12px 25px rgba(255, 77, 109, 0.5);
+            animation: popIn 0.35s ease-out;
+        }
+
+        .heart-popup::before,
+        .heart-popup::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 200px;
+            border-radius: 50%;
+            background: #ff4d6d;
+        }
+
+        .heart-popup::before {
+            top: -100px;
+            left: 0;
+        }
+
+        .heart-popup::after {
+            top: 0;
+            left: 110px;
+        }
+
+        .heart-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+            width: 150px;
+            text-align: center;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 16px;
+            z-index: 2;
+            line-height: 1.3;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: rotate(-45deg) scale(0.7);
+                opacity: 0;
+            }
+
+            to {
+                transform: rotate(-45deg) scale(1);
+                opacity: 1;
+            }
+        }
     </style>
 </head>
 
@@ -111,6 +181,12 @@
         </form>
     </div>
 
+    <div id="heartPopup" class="popup-overlay">
+        <div class="heart-popup">
+            <div class="heart-text">Successfully Registered!</div>
+        </div>
+    </div>
+
     <script>
         document.getElementById("entryForm").addEventListener("submit", function (event) {
             event.preventDefault(); // prevent page refresh
@@ -121,6 +197,7 @@
 
             let error = document.getElementById("errorMsg");
             let success = document.getElementById("successMsg");
+            let heartPopup = document.getElementById("heartPopup");
 
             error.textContent = "";
             success.textContent = "";
@@ -139,7 +216,14 @@
                 return;
             }
 
-            success.textContent = "🎉 Registered Successfully for CodeBattle!";
+            heartPopup.classList.add("show");
+            setTimeout(function () {
+                heartPopup.classList.remove("show");
+            }, 2200);
+        });
+
+        document.getElementById("heartPopup").addEventListener("click", function () {
+            this.classList.remove("show");
         });
     </script>
 
